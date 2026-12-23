@@ -15,6 +15,7 @@ sem instalar o aplicativo de novo.
 | Tribunal | `jogos/tribunal/casos.json` | 231 casos |
 | Ordem | `jogos/na-ordem/desafios.json` | 175 desafios |
 | Conquista | `jogos/conquista/perguntas.json` | 3.600 perguntas |
+| Nexo | `jogos/nexo/palavras.json` | 758 palavras |
 
 **Não mude de lugar nem de nome** os três `perguntas.json`: o app instalado e o site leem esses endereços.
 
@@ -48,3 +49,5 @@ Palavra que pouca gente conhece não entra. Entre parênteses fica o que separa 
 **Ordem:** `assunto` (os oito do Lance), `tema` (a pergunta), `de` e `ate` (as pontas), `itens` já na ordem certa, cada um com `nome`, `valor` e `texto`, e `fonte`. Todo valor precisa de fonte.
 
 **Conquista:** `categoria`, `dificuldade`, `pergunta` e `resposta`. Pergunta aberta, sem alternativas, com resposta curta de falar.
+
+**Nexo:** `tema`, `dificuldade` (só `facil` e `medio`) e `palavra` (uma só, de 2 a 9 letras, substantivo que todo mundo conhece). No máximo três do mesmo tema saem em cada partida.

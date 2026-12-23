@@ -1,12 +1,35 @@
 # azevedos-game-perguntas
 
-Banco de perguntas do Quest (Azevedo's Games).
+Conteúdo de todos os jogos do Azevedo's Games: perguntas, temas e palavras. Mudou aqui, os jogos baixam sozinhos,
+sem instalar o aplicativo de novo.
 
-- **13986 perguntas** em `perguntas.json` (banco v10: rodada 10 da expansão conferida, +528 sobre as 13458 do banco v9)
-- **6 categorias**: Geografia, História, Ciências, Esportes, Entretenimento e Tecnologia
-- **3 níveis**: fácil, médio e difícil
-- Régua de dificuldade calibrada para **adultos competitivos**, com fatos conferidos em fonte
-- Ano no enunciado é permitido em todas as categorias (obrigatório para fatos de 2020 em diante, que ficam no máximo em "medio")
-- A mesma base é usada pelo app de TV (Android TV) e pelo jogo online **Loter Games**
+| Jogo | Arquivo | Itens |
+|---|---|---|
+| Quest (TV) e Loter Games | `perguntas.json` | 13.986 perguntas |
+| Loter Games, desenhos | `desenhos/perguntas.json` | 1.000 perguntas |
+| Loter Games, esportes | `esportes/perguntas.json` | 3.460 perguntas |
+| Lance | `jogos/lance/temas.json` | 621 temas |
+| De Costas | `jogos/de-costas/palavras.json` | 3.108 palavras |
 
-Formato: array JSON em que cada item tem `categoria`, `dificuldade`, `pergunta`, `resposta` e `alternativas` (4 opções, incluindo a resposta).
+**Não mude de lugar nem de nome** os três `perguntas.json`: o app instalado e o site leem esses endereços.
+
+## Regras para todos os arquivos
+
+- Um arquivo por jogo, em `jogos/<jogo>/`. É uma lista JSON, um item por linha, em UTF-8 sem BOM.
+- Todo jogo leva uma cópia dentro dele, para abrir sem internet. A cópia nova baixada daqui vale na próxima vez que o jogo abrir.
+- Campo novo pode entrar; campo que já existe não muda de nome, porque versões antigas do app continuam lendo.
+- Antes de enviar: `node conferir.js`.
+
+## Formatos
+
+**Perguntas:** `categoria`, `dificuldade` (`facil`, `medio`, `dificil`), `pergunta`, `resposta` e `alternativas` (4 opções, incluindo a resposta).
+Régua de dificuldade para adultos competitivos, com fatos conferidos em fonte. Ano no enunciado é permitido em todas as categorias
+(obrigatório para fatos de 2020 em diante, que ficam no máximo em `medio`). Categorias do `perguntas.json`: Geografia, História,
+Ciências, Esportes, Entretenimento e Tecnologia. Banco v10.
+
+**Lance:** `assunto`, `tema` e, só quando a lista é fechada, `maximo` (o lance não passa disso; por exemplo, 26 estados).
+Assuntos: Futebol, Outros esportes, Música, Filmes e TV, Comida e bebida, Brasil e mundo, Dia a dia, Cultura geral.
+Assunto novo precisa de mudança no jogo; tema novo, não.
+
+**De Costas:** `tema`, `dificuldade`, `palavra` e `mimica` (`true` quando dá para fazer com o corpo). Entre parênteses fica o que separa
+duas palavras iguais; na tela os parênteses não aparecem.

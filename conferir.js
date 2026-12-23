@@ -10,7 +10,11 @@ const bancos = {
   'esportes/perguntas.json': { minimo: 10, item: quest },
   'jogos/lance/temas.json': { minimo: 300, unico: 'tema', item: i => assuntos.includes(i.assunto) && texto(i.tema, 60) && (i.maximo === undefined || (Number.isInteger(i.maximo) && i.maximo > 1)) },
   'jogos/de-costas/palavras.json': { minimo: 1500, unico: 'palavra', item: i => texto(i.tema, 40) && nivel.includes(i.dificuldade) && texto(i.palavra, 20) && !/\s/.test(i.palavra) },
-  'jogos/sintonia/reguas.json': { minimo: 300, item: i => assuntos.includes(i.assunto) && texto(i.tema, 32) && texto(i.de, 24) && texto(i.ate, 24) }
+  'jogos/sintonia/reguas.json': { minimo: 300, item: i => assuntos.includes(i.assunto) && texto(i.tema, 32) && texto(i.de, 24) && texto(i.ate, 24) },
+  'jogos/so-no-simbolo/palavras.json': { minimo: 300, unico: 'palavra', item: i => texto(i.tema, 32) && ['facil', 'medio'].includes(i.dificuldade) && texto(i.palavra, 32) && Array.isArray(i.dica) && i.dica.length >= 2 && i.dica.length <= 5 && i.dica.every(d => texto(d, 24)) },
+  'jogos/tribunal/casos.json': { minimo: 200, unico: 'caso', item: i => texto(i.assunto, 32) && texto(i.caso, 85) && texto(i.prova, 70) },
+  'jogos/na-ordem/desafios.json': { minimo: 150, unico: 'tema', item: i => assuntos.includes(i.assunto) && texto(i.tema, 80) && texto(i.de, 30) && texto(i.ate, 30) && Array.isArray(i.itens) && i.itens.length >= 5 && i.itens.every((c, n) => texto(c.nome, 40) && typeof c.valor === 'number' && texto(c.texto, 40) && (!n || (i.itens[1].valor > i.itens[0].valor ? c.valor > i.itens[n - 1].valor : c.valor < i.itens[n - 1].valor))) },
+  'jogos/conquista/perguntas.json': { minimo: 1000, unico: 'pergunta', item: i => texto(i.categoria, 60) && nivel.includes(i.dificuldade) && texto(i.pergunta, 600) && texto(i.resposta, 120) }
 };
 let ruim = 0;
 for (const [arq, b] of Object.entries(bancos)) {

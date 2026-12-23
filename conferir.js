@@ -9,7 +9,7 @@ const bancos = {
   'desenhos/perguntas.json': { minimo: 10, item: quest },
   'esportes/perguntas.json': { minimo: 10, item: quest },
   'jogos/lance/temas.json': { minimo: 300, unico: 'tema', item: i => assuntos.includes(i.assunto) && texto(i.tema, 60) && (i.maximo === undefined || (Number.isInteger(i.maximo) && i.maximo > 1)) },
-  'jogos/de-costas/palavras.json': { minimo: 1500, unico: 'palavra', item: i => texto(i.tema, 40) && nivel.includes(i.dificuldade) && texto(i.palavra, 40) },
+  'jogos/de-costas/palavras.json': { minimo: 1500, unico: 'palavra', item: i => texto(i.tema, 40) && nivel.includes(i.dificuldade) && texto(i.palavra, 20) && !/\s/.test(i.palavra) },
   'jogos/sintonia/reguas.json': { minimo: 300, item: i => assuntos.includes(i.assunto) && texto(i.tema, 32) && texto(i.de, 24) && texto(i.ate, 24) }
 };
 let ruim = 0;

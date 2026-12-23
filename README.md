@@ -12,7 +12,7 @@ sem instalar o aplicativo de novo.
 | Adivinha (era De Costas) | `jogos/de-costas/palavras.json` | 2.448 palavras em 14 temas |
 | Régua (era Sintonia) | `jogos/sintonia/reguas.json` | 1.362 réguas |
 | Símbolos | `jogos/so-no-simbolo/palavras.json` | 854 palavras |
-| Tribunal | `jogos/tribunal/casos.json` | 233 casos |
+| Tribunal | `jogos/tribunal/casos.json` | 232 casos |
 | Ordem | `jogos/na-ordem/desafios.json` | 175 desafios |
 | Conquista | `jogos/conquista/perguntas.json` | 3.600 perguntas |
 
